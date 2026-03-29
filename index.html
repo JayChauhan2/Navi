@@ -9,7 +9,81 @@
 </head>
 <body>
     <div class="container">
-        <img src="robot.png" alt="Friendly Robot Companion" id="robot" class="float-animation">
+        <svg id="robot-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <!-- Floating Group -->
+            <g class="float-animation">
+                <!-- Legs -->
+                <g id="legs">
+                    <!-- Left Leg -->
+                    <rect x="180" y="380" width="40" height="70" rx="20" fill="#ffffff" />
+                    <rect x="180" y="420" width="40" height="30" rx="15" fill="#0056b3" />
+                    <!-- Right Leg -->
+                    <rect x="280" y="380" width="40" height="70" rx="20" fill="#ffffff" />
+                    <rect x="280" y="420" width="40" height="30" rx="15" fill="#0056b3" />
+                </g>
+
+                <!-- Left Arm (Resting) -->
+                <g id="arm-left">
+                    <path d="M 160 280 Q 130 280 130 350" stroke="#ffffff" stroke-width="30" fill="none" stroke-linecap="round" />
+                    <path d="M 130 330 Q 130 350 130 370" stroke="#0056b3" stroke-width="35" fill="none" stroke-linecap="round" />
+                    <!-- Stripes -->
+                    <path d="M 135 300 L 150 300" stroke="#87CEEB" stroke-width="5" fill="none" />
+                </g>
+
+                <!-- Body -->
+                <g id="body">
+                    <rect x="160" y="230" width="180" height="170" rx="60" fill="#0056b3" />
+                    <rect x="175" y="245" width="150" height="140" rx="50" fill="#ffffff" />
+                    <rect x="185" y="370" width="130" height="30" rx="15" fill="#0056b3" />
+                    
+                    <!-- Emblem -->
+                    <g id="emblem">
+                        <circle cx="250" cy="315" r="45" fill="#32CD32" stroke="#004d00" stroke-width="2" />
+                        <path d="M 250 285 L 260 315 L 290 315 L 265 330 L 275 360 L 250 340 L 225 360 L 235 330 L 210 315 L 240 315 Z" fill="#ffffff" />
+                        <circle cx="250" cy="315" r="8" fill="#32CD32" />
+                    </g>
+                </g>
+
+                <!-- Right Arm (Waving) -->
+                <g id="arm-right" class="wave-animation">
+                    <path d="M 340 280 Q 400 280 430 210" stroke="#ffffff" stroke-width="30" fill="none" stroke-linecap="round" />
+                    <path d="M 420 220 Q 440 200 450 180" stroke="#0056b3" stroke-width="35" fill="none" stroke-linecap="round" />
+                    <!-- Stripes -->
+                    <path d="M 360 270 L 375 260" stroke="#87CEEB" stroke-width="5" fill="none" />
+                </g>
+
+                <!-- Head -->
+                <g id="head">
+                    <!-- Antennae -->
+                    <line x1="210" y1="110" x2="190" y2="70" stroke="#0056b3" stroke-width="6" />
+                    <circle cx="190" cy="70" r="10" fill="#0056b3" />
+                    <line x1="290" y1="110" x2="310" y2="70" stroke="#0056b3" stroke-width="6" />
+                    <circle cx="310" cy="70" r="10" fill="#0056b3" />
+
+                    <!-- Main Helmet -->
+                    <rect x="150" y="100" width="200" height="160" rx="80" fill="#ffffff" stroke="#e0e0e0" stroke-width="4" />
+                    <rect x="165" y="115" width="170" height="130" rx="70" fill="#0056b3" />
+
+                    <!-- Face -->
+                    <g id="face">
+                        <!-- Eyes -->
+                        <g class="blink-animation">
+                            <ellipse cx="215" cy="170" rx="15" ry="20" fill="#ffffff" />
+                            <circle cx="215" cy="170" r="8" fill="#000000" />
+                            <circle cx="211" cy="165" r="3" fill="#ffffff" />
+                            
+                            <ellipse cx="285" cy="170" rx="15" ry="20" fill="#ffffff" />
+                            <circle cx="285" cy="170" r="8" fill="#000000" />
+                            <circle cx="281" cy="165" r="3" fill="#ffffff" />
+                        </g>
+
+                        <!-- Mouth -->
+                        <path d="M 230 210 Q 250 230 270 210" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" />
+                        <path d="M 235 210 Q 250 225 265 210" fill="#ff4500" />
+                    </g>
+                </g>
+            </g>
+        </svg>
     </div>
 </body>
 </html>

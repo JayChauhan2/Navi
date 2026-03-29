@@ -9,7 +9,8 @@ body {
     justify-content: center;
     align-items: center;
     height: 100vh;
-    background-color: #ffffff; /* Plain background */
+    background-color: #fdd0d0;
+    /* Plain background */
     overflow: hidden;
 }
 
@@ -21,29 +22,82 @@ body {
     height: 100%;
 }
 
-img#robot {
+img#robot,
+#robot-svg {
     max-width: 80%;
     max-height: 80%;
-    object-fit: contain;
-    user-select: none;
-    -webkit-user-drag: none;
-    /* Subtle premium touch: a very slight shadow to make it pop from the plain background */
-    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.05));
+    width: 500px;
+    height: 500px;
 }
 
-/* Floating animation */
+/* Floating animation for the whole robot */
 .float-animation {
     animation: floating 4s ease-in-out infinite;
 }
 
 @keyframes floating {
-    0% {
+
+    0%,
+    100% {
         transform: translateY(0px);
     }
+
     50% {
         transform: translateY(-20px);
     }
+}
+
+/* Waving animation for the right arm */
+.wave-animation {
+    transform-origin: 340px 280px;
+    /* Origin at the shoulder */
+    animation: waving 2s ease-in-out infinite;
+}
+
+@keyframes waving {
+
+    0%,
     100% {
-        transform: translateY(0px);
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(-15deg);
+    }
+}
+
+/* Blinking animation for the eyes */
+.blink-animation {
+    animation: blinking 5s infinite;
+}
+
+@keyframes blinking {
+
+    0%,
+    90%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    95% {
+        transform: scaleY(0.1);
+    }
+}
+
+/* Emblem pulse animation */
+#emblem {
+    transform-origin: 250px 315px;
+    animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
     }
 }
